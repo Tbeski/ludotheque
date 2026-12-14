@@ -1,0 +1,13 @@
+{
+    "name": "app/ludotheque",
+    "description": "Projet PHP MVC ludotheque",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=8.1"
+    }
+}
