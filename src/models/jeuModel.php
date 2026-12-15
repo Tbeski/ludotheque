@@ -8,7 +8,7 @@ use PDO;
 use PDOException;
 use Exception;
 
-class jeuModel
+class JeuModel
 {
     private PDO $pdo;
 
@@ -21,9 +21,25 @@ class jeuModel
     public function create(array $data): int
     {
         try {
-            // TODO
+            $sql = "INSERT INTO jeu (titre, annee_sortie, duree_minutes, joueurs_min, joueurs_max, age_min, description, image_url, regles_url)
+                    VALUES (:titre, :annee_sortie, :duree_minutes, :joueurs_min, :joueurs_max, :age_min, :description, :image_url, :regles_url)";
+
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute([
+                ":titre" => $data["titre"],
+                ":annee_sortie" => $data["annee_sortie"] ?? null,
+                ":duree_minutes" => $data["duree_minutes"] ?? null,
+                ":joueurs_min" => $data["joueurs_min"] ?? 1,
+                ":joueurs_max" => $data["joueurs_max"],
+                ":age_min" => $data["age_min"] ?? null,
+                ":description" => $data["description"] ?? null,
+                ":image_url" => $data["image_url"] ?? null,
+                ":regles_url" => $data["regles_url"] ?? null,
+            ]);
+
+            return (int) $this->pdo->lastInsertId();
         } catch (PDOException $e) {
-            throw new Exception('Erreur dans le modèle : ' . $e->getMessage());
+            throw new Exception('Erreur dans le modèle : ' . $e->getMessage(), 0, $e);
         }
     }
 

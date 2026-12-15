@@ -7,7 +7,7 @@ namespace App\controllers;
 use App\models\jeuModel;
 use App\utils\ViewRenderer;
 
-class jeuController
+class JeuController
 {
     private jeuModel $model;
     private ViewRenderer $renderer;
@@ -20,7 +20,6 @@ class jeuController
 
     public function index(): string
     {
-        $data = $this->model->readAll();
-        return $this->renderer->render('home', ['data' => $data]);
+        return $this->renderer->render('home');
     }
 }

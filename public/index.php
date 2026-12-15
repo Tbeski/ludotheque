@@ -8,20 +8,28 @@ require_once __DIR__ . '/../vendor/autoload.php';
 
 use App\utils\Database;
 use App\utils\ViewRenderer;
-use App\models\ExempleModel;
-use App\controllers\ExempleController;
+use App\models\UtilisateurModel;
+use App\models\JeuModel;
+use App\controllers\AuthController;
+use App\controllers\JeuController;
 use Exception;
 
 try {
     $pdo = Database::getInstance()->getConnection();
     $renderer = new ViewRenderer();
-    $exempleModel = new ExempleModel($pdo);
-    $exempleController = new ExempleController($exempleModel, $renderer);
+    $userModel = new UtilisateurModel($pdo);
+    $jeuModel = new JeuModel($pdo);
+    $authController = new AuthController($userModel, $renderer);
+    $jeuController = new JeuController($jeuModel, $renderer);
 
     $page = $_GET['page'] ?? 'home';
+    $method = $_SERVER["REQUEST_METHOD"] ?? "GET";
 
     echo match ($page) {
-        'home' => $exempleController->index(),
+        'home' => $jeuController->index(),
+        'login' => $method === "POST" ? $authController->login() : $authController->showLogin(),
+        'register' => $method === "POST" ? $authController->register() : $authController->showRegister(),
+        'logout' => $authController->logout(),
         default => '<h1>404 - Page introuvable</h1>',
     };
 } catch (Exception $e) {

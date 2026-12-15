@@ -14,7 +14,7 @@ use Exception;
 final class Database
 {
     private const HOST = 'localhost';
-    private const DBNAME = 'ma_base';
+    private const DBNAME = 'ludotheque';
     private const USER = 'root';
     private const PASS = '';
     private const CHARSET = 'utf8mb4';
