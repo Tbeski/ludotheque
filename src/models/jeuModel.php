@@ -43,10 +43,53 @@ class JeuModel
         }
     }
 
+    public function search(string $q = ""): array
+    {
+        try {
+            $q = trim($q);
+
+            if ($q === "") {
+                return $this->readAll();
+            }
+
+            $terms = preg_split('/\s+/u', $q, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+            $conditions = [];
+            $params = [];
+
+            foreach ($terms as $index => $term) {
+                $paramName = ':term_' . $index;
+                $conditions[] = "titre LIKE {$paramName}";
+                $params[$paramName] = '%' . $term . '%';
+            }
+
+            $sql = "SELECT id_jeu, titre, duree_minutes, joueurs_min, joueurs_max, age_min, image_url
+                    FROM jeu
+                    WHERE " . implode(' AND ', $conditions) . "
+                    ORDER BY titre ASC";
+
+            $stmt = $this->pdo->prepare($sql);
+
+            foreach ($params as $key => $value) {
+                $stmt->bindValue($key, '%' . $value . '%', PDO::PARAM_STR);
+            }
+
+            $stmt->execute();
+
+            return $stmt->fetchAll();
+        } catch (PDOException $e) {
+            throw new Exception("Erreur lors de la recherche: " . $e->getMessage(), 0, $e);
+        }
+    }
+
     public function readAll(): array
     {
         try {
-            // TODO
+            $sql = "SELECT id_jeu, titre, duree_minutes, joueurs_min, joueurs_max, age_min, image_url FROM jeu ORDER BY titre ASC";
+
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute();
+            return $stmt->fetchAll();
         } catch (PDOException $e) {
             throw new Exception('Erreur dans le modèle : ' . $e->getMessage());
         }
@@ -55,9 +98,14 @@ class JeuModel
     public function readById(int $id): ?array
     {
         try {
-            // TODO
+            $sql = "SELECT * FROM jeu WHERE id_jeu = :id";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->bindValue(":id", $id, PDO::PARAM_INT);
+            $stmt->execute();
+            $jeu = $stmt->fetch();
+            return $jeu !== false ? $jeu : null;
         } catch (PDOException $e) {
-            throw new Exception('Erreur dans le modèle : ' . $e->getMessage());
+            throw new Exception('Erreur dans le modèle : ' . $e->getMessage(), 0, $e);
         }
     }
 

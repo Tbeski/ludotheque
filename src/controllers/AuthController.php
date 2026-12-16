@@ -43,10 +43,10 @@ class AuthController
             "id" => (int) $user["id_utilisateur"],
             "pseudo" => (string) $user["pseudo"],
             "email" => (string) $user["email"],
-            "role" => (string) $user["pseudo"],
+            "role" => (string) $user["role"],
         ];
 
-        header("Location; index.php?page=home");
+        header("Location: index.php?page=home");
         exit;
     }
 
