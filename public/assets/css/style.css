@@ -1,4 +1,7 @@
-/* variables et styles importés depuis figma*/
+/* =========================================================
+   LUDOTHÈQUE - feuille de style
+   Variables et styles importés depuis Figma
+   ========================================================= */
 
 :root {
   --color-page: #FAF8F5;
@@ -55,6 +58,392 @@ a {
     text-decoration: none;
 }
 
+/* =========================================================
+   STYLES PARTAGÉS
+   (les règles propres à chaque composant sont plus bas)
+   ========================================================= */
+
+/* Titres : police, graisse, couleur */
+.texte-ludotheque,
+.titre-intro,
+.catalogue-titre,
+.jeu-carte__titre,
+.auth-visuel__titre,
+.auth-titre,
+.jeu-detail__titre,
+.jeu-section-titre,
+.extension-carte__titre,
+.espace-carte__titre,
+.profil-collection__titre,
+.profil-pseudo,
+.ma-collection__titre,
+.stat-bulle__valeur {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+/* Éléments de texte sans marge */
+.titre-intro,
+.catalogue-titre,
+.jeu-carte__titre,
+.auth-visuel__texte,
+.auth-sous-titre,
+.jeu-detail__titre,
+.jeu-detail__meta,
+.jeu-detail__description,
+.extension-carte__titre,
+.espace-carte__titre,
+.espace-vide,
+.profil-collection__titre,
+.profil-pseudo,
+.ma-collection__titre,
+.jeu-form-titre,
+.site-footer__copy {
+    margin: 0;
+}
+
+/* Conteneurs centrés */
+.barre-navigation,
+.bienvenue,
+.catalogue,
+.auth-page,
+.jeu-detail,
+.profil-collection,
+.ma-collection {
+    max-width: var(--layout-container-max);
+    margin-inline: auto;
+}
+
+/* Cartes : fond blanc, bordure, arrondi, ombre */
+.jeu-carte,
+.auth-visuel,
+.auth-carte,
+.extension-carte,
+.espace-carte,
+.profil-banniere,
+.jeu-form-carte,
+.bienvenue-banniere,
+.jeu-detail__visuel {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+/* Fond "subtle" de certains visuels et blocs */
+.bienvenue-banniere,
+.jeu-detail__visuel,
+.jeu-carte__visuel,
+.extension-carte__visuel,
+.catalogue-vide {
+    background-color: var(--color-subtle);
+}
+
+/* Centrage en ligne */
+.de-ludotheque,
+.compte-connexion,
+.compte-profil,
+.compte-inscription,
+.compte-deconnexion,
+.recherche-icone,
+.recherche-bouton,
+.jeu-btn,
+.detail-btn,
+.espace-btn,
+.catalogue-btn-reset,
+.auth-onglet,
+.auth-icone-badge,
+.auth-toggle-mdp,
+.auth-submit,
+.jeu-form-badge,
+.profil-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Centrage en bloc */
+.jeu-carte__visuel,
+.extension-carte__visuel,
+.jeu-detail__visuel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Cible tactile minimale */
+.marque-ludotheque,
+.nav-item,
+.compte-connexion,
+.compte-profil,
+.compte-inscription,
+.compte-deconnexion,
+.recherche-bouton,
+.jeu-btn,
+.detail-btn,
+.catalogue-btn-reset,
+.auth-back,
+.lien-retour,
+.auth-submit {
+    min-height: var(--layout-touch-min);
+}
+
+/* Boutons : arrondi et graisse */
+.compte-connexion,
+.compte-profil,
+.compte-inscription,
+.compte-deconnexion,
+.recherche-bouton,
+.jeu-btn,
+.detail-btn,
+.espace-btn,
+.catalogue-btn-reset,
+.auth-submit {
+    border-radius: var(--radius-control);
+    font-weight: 600;
+}
+
+/* Police des boutons et champs (les contrôles de formulaire n'héritent pas de body) */
+.compte-connexion,
+.compte-profil,
+.compte-inscription,
+.compte-deconnexion,
+.recherche-bouton,
+.jeu-btn,
+.detail-btn,
+.espace-btn,
+.auth-submit,
+.recherche-input,
+.auth-input {
+    font-family: var(--font-body);
+}
+
+.compte-connexion,
+.compte-profil,
+.compte-inscription,
+.compte-deconnexion {
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.recherche-bouton,
+.auth-submit,
+.jeu-btn,
+.detail-btn,
+.jeu-btn--danger,
+.auth-toggle-mdp {
+    cursor: pointer;
+}
+
+.recherche-bouton,
+.espace-btn,
+.auth-submit {
+    transition: background-color 0.15s ease;
+}
+
+/* Bouton secondaire : fond blanc, bordure */
+.compte-connexion,
+.compte-profil,
+.jeu-btn--detail,
+.detail-btn--secondaire,
+.espace-btn--secondaire,
+.catalogue-btn-reset {
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+.compte-connexion:hover,
+.compte-profil:hover,
+.jeu-btn--detail:hover,
+.detail-btn--secondaire:hover,
+.espace-btn--secondaire:hover {
+    background-color: var(--color-subtle);
+}
+
+/* Bouton doux : fond subtle, bordure */
+.detail-btn--doux,
+.extension-carte__btn {
+    background-color: var(--color-subtle);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+}
+
+.detail-btn--doux:hover,
+.extension-carte__btn:hover,
+.catalogue-btn-reset:hover {
+    background-color: var(--color-page);
+}
+
+/* Bouton primaire : fond vert, texte blanc */
+.jeu-btn--collection,
+.detail-btn--primaire,
+.detail-btn--actif,
+.espace-btn--primaire,
+.recherche-bouton,
+.auth-submit {
+    background-color: var(--color-brand);
+    color: #FFFFFF;
+}
+
+.jeu-btn--collection,
+.detail-btn--primaire,
+.detail-btn--actif,
+.espace-btn--primaire,
+.compte-inscription {
+    border: 1px solid transparent;
+}
+
+.recherche-bouton,
+.auth-submit {
+    border: 0;
+}
+
+.jeu-btn--collection:hover,
+.detail-btn--primaire:hover,
+.espace-btn--primaire:hover,
+.recherche-bouton:hover,
+.auth-submit:hover {
+    background-color: var(--color-action);
+}
+
+/* Focus clavier */
+.jeu-btn:focus-visible,
+.jeu-carte__visuel:focus-visible,
+.recherche-bouton:focus-visible,
+.recherche:focus-within {
+    outline: 2px solid var(--color-action);
+    outline-offset: 2px;
+}
+
+/* Placeholders */
+.recherche-input::placeholder,
+.auth-input::placeholder {
+    color: var(--color-muted);
+}
+
+/* Lien de retour */
+.auth-back,
+.lien-retour {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-muted);
+}
+
+.auth-back:hover,
+.lien-retour:hover {
+    color: var(--color-text);
+}
+
+/* Images de couverture (plein cadre) */
+.illustration-image,
+.auth-visuel__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Images de jeux et d'extensions (contenues dans leur cadre) */
+.jeu-carte__image,
+.jeu-detail__image,
+.extension-carte__image {
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.jeu-carte__image,
+.jeu-detail__image {
+    display: block;
+    width: auto;
+    height: auto;
+}
+
+/* Textes tronqués sur plusieurs lignes */
+.jeu-carte__titre,
+.memo-apercu {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Pastilles de caractéristiques */
+.jeu-bulle,
+.meta-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-4) var(--space-8);
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+}
+
+.jeu-bulle,
+.meta-badge--neutre {
+    border: 1px solid var(--color-border);
+    background-color: var(--color-subtle);
+    color: var(--color-muted);
+}
+
+.jeu-bulle {
+    white-space: nowrap;
+}
+
+.collection-bulle,
+.partie-item__statut {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+    font-weight: 600;
+}
+
+/* Rangées de pastilles */
+.jeu-carte__caracteristiques,
+.jeu-carte__meta-perso,
+.collection-resume-bulles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+}
+
+.jeu-carte__caracteristiques,
+.jeu-carte__meta-perso {
+    margin-bottom: auto;
+}
+
+/* En-têtes en ligne */
+.catalogue-en-tete,
+.ma-collection__en-tete,
+.profil-banniere {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+/* États vides */
+.catalogue-vide,
+.collection-vide {
+    padding: var(--space-48) var(--space-24);
+    text-align: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-muted);
+}
+
+.collection-vide {
+    background-color: var(--color-surface);
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
 .navigation {
     background-color: var(--color-surface);
     border-bottom: 1px solid var(--color-border);
@@ -64,9 +453,7 @@ a {
 }
 
 .barre-navigation {
-    max-width: var(--layout-container-max);
     min-height: 76px;
-    margin-inline: auto;
     padding-inline: var(--space-24);
     display: flex;
     align-items: center;
@@ -84,21 +471,11 @@ a {
     display: inline-flex;
     align-items: center;
     gap: var(--space-8);
-    min-height: var(--layout-touch-min);
-}
-
-.de-ludotheque {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .texte-ludotheque {
-    font-family: var(--font-heading);
     font-size: 18px;
-    font-weight: 700;
     line-height: 23px;
-    color: var(--color-text);
 }
 
 .nav-principale {
@@ -111,9 +488,7 @@ a {
     position: relative;
     display: inline-flex;
     align-items: center;
-    min-height: var(--layout-touch-min);
     padding-inline: var(--space-4);
-    font-family: var(--font-body);
     font-size: 13px;
     font-weight: 600;
     line-height: 18px;
@@ -147,43 +522,15 @@ a {
 }
 
 .compte-connexion,
-.compte-profil {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+.compte-profil,
+.compte-inscription {
     gap: var(--space-8);
-    min-height: var(--layout-touch-min);
     padding: var(--space-8) var(--space-16);
-    border-radius: var(--radius-control);
-    border: 1px solid var(--color-border);
-    background-color: var(--color-surface);
-    color: var(--color-text);
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 18px;
-}
-
-.compte-connexion:hover,
-.compte-profil:hover {
-    background-color: var(--color-subtle);
 }
 
 .compte-inscription {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-8);
-    min-height: var(--layout-touch-min);
-    padding: var(--space-8) var(--space-16);
-    border-radius: var(--radius-control);
-    border: 1px solid transparent;
     background-color: var(--color-action);
     color: #FFFFFF;
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 18px;
 }
 
 .compte-inscription:hover {
@@ -191,17 +538,8 @@ a {
 }
 
 .compte-deconnexion {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: var(--layout-touch-min);
     padding: var(--space-8) var(--space-12);
-    border-radius: var(--radius-control);
     color: var(--color-muted);
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 18px;
 }
 
 .compte-deconnexion:hover {
@@ -209,35 +547,24 @@ a {
     color: var(--color-text);
 }
 
+/* =========================================================
+   BIENVENUE (bannière + recherche)
+   ========================================================= */
+
 .bienvenue {
-    max-width: var(--layout-container-max);
-    margin-inline: auto;
     padding-top: var(--space-24);
-    padding-inline: var(--space-16);
 }
 
-@media (min-width: 1024px) {
-    .bienvenue {
-        padding-inline: var(--space-24);
-    }
+.bienvenue,
+.profil-collection,
+.ma-collection {
+    padding-inline: var(--space-16);
 }
 
 .bienvenue-banniere {
     display: grid;
     grid-template-columns: 1fr;
-    background-color: var(--color-subtle);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
     overflow: hidden;
-    box-shadow: var(--shadow-card);
-}
-
-@media (min-width: 1024px) {
-    .bienvenue-banniere {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-        align-items: stretch;
-        height: 340px;
-    }
 }
 
 .introduction {
@@ -249,28 +576,11 @@ a {
     min-width: 0;
 }
 
-@media (min-width: 1024px) {
-    .introduction {
-        padding: var(--space-32) var(--space-48);
-    }
-}
-
 .titre-intro {
-    margin: 0;
-    font-family: var(--font-heading);
     font-size: 29px;
-    font-weight: 700;
     line-height: 36px;
     letter-spacing: -0.02em;
-    color: var(--color-text);
     max-width: 24ch;
-}
-
-@media (min-width: 1024px) {
-    .titre-intro {
-        font-size: 37px;
-        line-height: 46px;
-    }
 }
 
 .recherche-catalogue {
@@ -291,14 +601,9 @@ a {
 
 .recherche:focus-within {
     border-color: var(--color-action);
-    outline: 2px solid var(--color-action);
-    outline-offset: 2px;
 }
 
 .recherche-icone {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     flex-shrink: 0;
     color: var(--color-muted);
 }
@@ -315,14 +620,9 @@ a {
     border: 0;
     background: transparent;
     padding: var(--space-8) var(--space-4);
-    font-family: var(--font-body);
     font-size: 14px;
     line-height: 19px;
     color: var(--color-text);
-}
-
-.recherche-input::placeholder {
-    color: var(--color-muted);
 }
 
 .recherche-input:focus {
@@ -330,31 +630,10 @@ a {
 }
 
 .recherche-bouton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: var(--layout-touch-min);
     padding: var(--space-8) var(--space-24);
-    border: 0;
-    border-radius: var(--radius-control);
-    background-color: var(--color-brand);
-    color: #FFFFFF;
-    font-family: var(--font-body);
     font-size: 13px;
-    font-weight: 600;
     line-height: 18px;
-    cursor: pointer;
     flex-shrink: 0;
-    transition: background-color 0.15s ease;
-}
-
-.recherche-bouton:hover {
-    background-color: var(--color-action);
-}
-
-.recherche-bouton:focus-visible {
-    outline: 2px solid var(--color-action);
-    outline-offset: 2px;
 }
 
 .illustration {
@@ -364,50 +643,29 @@ a {
     background-color: var(--color-cover);
 }
 
-@media (min-width: 1024px) {
-    .illustration {
-        height: 100%;
-    }
-}
-
 .illustration-image {
     position: absolute;
     inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
 }
 
+/* =========================================================
+   CATALOGUE
+   ========================================================= */
+
 .catalogue {
-    max-width: var(--layout-container-max);
-    margin-inline: auto;
     padding: var(--space-48) var(--space-16) var(--space-64);
 }
 
-@media (min-width: 1024px) {
-    .catalogue {
-        padding-inline: var(--space-24);
-    }
-}
-
 .catalogue-en-tete {
-    display: flex;
-    flex-wrap: wrap;
     align-items: flex-end;
-    justify-content: space-between;
     gap: var(--space-16);
     margin-bottom: var(--space-24);
 }
 
 .catalogue-titre {
-    margin: 0;
-    font-family: var(--font-heading);
     font-size: 25px;
-    font-weight: 700;
     line-height: 31px;
     letter-spacing: -0.015em;
-    color: var(--color-text);
 }
 
 .catalogue-grille {
@@ -416,46 +674,22 @@ a {
     gap: var(--space-24);
 }
 
-@media (min-width: 640px) {
-    .catalogue-grille {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (min-width: 1024px) {
-    .catalogue-grille {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
+/* Carte de jeu */
 .jeu-carte {
     display: flex;
     flex-direction: column;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
     overflow: hidden;
-    box-shadow: var(--shadow-card);
 }
 
 .jeu-carte__visuel {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     height: 190px;
     padding: var(--space-16);
-    background-color: var(--color-subtle);
     border-bottom: 1px solid var(--color-border);
     overflow: hidden;
 }
 
 .jeu-carte__image {
-    display: block;
-    max-width: 100%;
     max-height: 100%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
     transition: transform 0.2s ease;
 }
 
@@ -464,7 +698,6 @@ a {
 }
 
 .jeu-carte__sans-image {
-    font-family: var(--font-body);
     font-size: 12px;
     color: var(--color-muted);
 }
@@ -478,38 +711,9 @@ a {
 }
 
 .jeu-carte__titre {
-    margin: 0;
-    font-family: var(--font-heading);
     font-size: 16px;
-    font-weight: 700;
     line-height: 22px;
-    color: var(--color-text);
-    display: -webkit-box;
     -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.jeu-carte__caracteristiques {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-8);
-    margin-bottom: auto;
-}
-
-.jeu-bulle {
-    display: inline-flex;
-    align-items: center;
-    padding: var(--space-4) var(--space-8);
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--color-border);
-    background-color: var(--color-subtle);
-    font-family: var(--font-body);
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 14px;
-    color: var(--color-muted);
-    white-space: nowrap;
 }
 
 .jeu-carte__actions {
@@ -526,113 +730,58 @@ a {
 }
 
 .jeu-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: var(--layout-touch-min);
     padding: var(--space-8) var(--space-12);
-    border-radius: var(--radius-control);
-    font-family: var(--font-body);
     font-size: 12px;
-    font-weight: 600;
     line-height: 16px;
     text-align: center;
-    cursor: pointer;
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.jeu-btn--collection {
+.jeu-btn--collection,
+.jeu-btn--detail,
+.jeu-btn--actif {
     flex: 1;
     min-width: 0;
-    border: 1px solid transparent;
-    background-color: var(--color-brand);
-    color: #FFFFFF;
 }
 
-.jeu-btn--collection:hover {
+.jeu-btn--actif {
+    gap: var(--space-8);
+    border: 1px solid var(--color-accent);
+    background-color: var(--color-mint);
+    color: var(--color-action);
+}
+
+.jeu-btn--primary {
     background-color: var(--color-action);
+    color: #fff;
+    border-color: var(--color-action);
+    gap: var(--space-8);
 }
 
-.jeu-btn--detail {
-    flex: 1;
-    min-width: 0;
-    border: 1px solid var(--color-border);
-    background-color: var(--color-surface);
-    color: var(--color-text);
+.jeu-btn--danger {
+    color: #b42318;
+    border-color: #fecdca;
+    background-color: #fef3f2;
 }
 
-.jeu-btn--detail:hover {
-    background-color: var(--color-subtle);
-}
-
-.jeu-btn:focus-visible,
-.jeu-carte__visuel:focus-visible {
-    outline: 2px solid var(--color-action);
-    outline-offset: 2px;
-}
-
-/* État vide (aucun résultat de recherche) */
-.catalogue-vide {
-    padding: var(--space-48) var(--space-24);
-    text-align: center;
-    background-color: var(--color-subtle);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    color: var(--color-muted);
-}
-
+/* Aucun résultat */
 .catalogue-btn-reset {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     margin-top: var(--space-16);
-    min-height: var(--layout-touch-min);
     padding: var(--space-8) var(--space-16);
-    border-radius: var(--radius-control);
-    border: 1px solid var(--color-border);
-    background-color: var(--color-surface);
-    color: var(--color-text);
     font-size: 13px;
-    font-weight: 600;
-}
-
-.catalogue-btn-reset:hover {
-    background-color: var(--color-page);
 }
 
 /* =========================================================
    AUTHENTIFICATION (CONNEXION & INSCRIPTION)
    ========================================================= */
 
-.auth-page {
-    max-width: var(--layout-container-max);
-    margin-inline: auto;
+.auth-page,
+.jeu-detail {
     padding: var(--space-24) var(--space-16) var(--space-64);
-}
-
-@media (min-width: 1024px) {
-    .auth-page {
-        padding-inline: var(--space-24);
-    }
 }
 
 .auth-topbar {
     margin-bottom: var(--space-20);
-}
-
-.auth-back {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-8);
-    min-height: var(--layout-touch-min);
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--color-muted);
-}
-
-.auth-back:hover {
-    color: var(--color-text);
 }
 
 .auth-layout {
@@ -642,38 +791,14 @@ a {
     align-items: start;
 }
 
-@media (min-width: 1024px) {
-    .auth-layout {
-        grid-template-columns: minmax(0, 1.25fr) minmax(380px, 0.75fr);
-        gap: var(--space-32);
-    }
-}
-
 .auth-visuel {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
     overflow: hidden;
-    box-shadow: var(--shadow-card);
 }
 
 .auth-visuel__media {
     height: 280px;
     overflow: hidden;
     background-color: var(--color-cover);
-}
-
-@media (min-width: 1024px) {
-    .auth-visuel__media {
-        height: 360px;
-    }
-}
-
-.auth-visuel__image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
 }
 
 .auth-visuel__caption {
@@ -684,27 +809,18 @@ a {
 
 .auth-visuel__titre {
     margin: 0 0 var(--space-8) 0;
-    font-family: var(--font-heading);
     font-size: 24px;
-    font-weight: 700;
     line-height: 30px;
-    color: var(--color-text);
 }
 
 .auth-visuel__texte {
-    margin: 0;
-    font-family: var(--font-body);
     font-size: 13px;
     line-height: 19px;
     color: var(--color-muted);
 }
 
 .auth-carte {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
     padding: var(--space-24);
-    box-shadow: var(--shadow-card);
 }
 
 .auth-onglets {
@@ -719,13 +835,9 @@ a {
 }
 
 .auth-onglet {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     min-height: 36px;
     padding: var(--space-8) var(--space-12);
     border-radius: calc(var(--radius-control) - 2px);
-    font-family: var(--font-body);
     font-size: 13px;
     font-weight: 600;
     color: var(--color-muted);
@@ -748,9 +860,6 @@ a {
 }
 
 .auth-icone-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     width: 40px;
     height: 40px;
     flex-shrink: 0;
@@ -761,16 +870,11 @@ a {
 
 .auth-titre {
     margin: 0 0 var(--space-4) 0;
-    font-family: var(--font-heading);
     font-size: 22px;
-    font-weight: 700;
     line-height: 28px;
-    color: var(--color-text);
 }
 
 .auth-sous-titre {
-    margin: 0;
-    font-family: var(--font-body);
     font-size: 13px;
     line-height: 18px;
     color: var(--color-muted);
@@ -800,7 +904,6 @@ a {
 }
 
 .auth-label {
-    font-family: var(--font-body);
     font-size: 12px;
     font-weight: 600;
     color: var(--color-text);
@@ -813,13 +916,8 @@ a {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-control);
     background-color: var(--color-surface);
-    font-family: var(--font-body);
     font-size: 13px;
     color: var(--color-text);
-}
-
-.auth-input::placeholder {
-    color: var(--color-muted);
 }
 
 .auth-input:focus {
@@ -841,15 +939,11 @@ a {
 .auth-toggle-mdp {
     position: absolute;
     right: var(--space-4);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     width: 32px;
     height: 32px;
     border: 0;
     background: transparent;
     color: var(--color-muted);
-    cursor: pointer;
 }
 
 .auth-toggle-mdp:hover {
@@ -857,27 +951,11 @@ a {
 }
 
 .auth-submit {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     gap: var(--space-8);
     width: 100%;
-    min-height: 44px;
     margin-top: var(--space-4);
     padding: var(--space-8) var(--space-16);
-    border: 0;
-    border-radius: var(--radius-control);
-    background-color: var(--color-brand);
-    color: #FFFFFF;
-    font-family: var(--font-body);
     font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.15s ease;
-}
-
-.auth-submit:hover {
-    background-color: var(--color-action);
 }
 
 .auth-pied {
@@ -900,35 +978,8 @@ a {
    FICHE DÉTAIL D'UN JEU
    ========================================================= */
 
-.jeu-detail {
-    max-width: var(--layout-container-max);
-    margin-inline: auto;
-    padding: var(--space-24) var(--space-16) var(--space-64);
-}
-
-@media (min-width: 1024px) {
-    .jeu-detail {
-        padding-inline: var(--space-24);
-    }
-}
-
 .jeu-detail__retour {
     margin-bottom: var(--space-20);
-}
-
-.lien-retour {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-8);
-    min-height: var(--layout-touch-min);
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--color-muted);
-}
-
-.lien-retour:hover {
-    color: var(--color-text);
 }
 
 .jeu-detail__hero {
@@ -938,33 +989,13 @@ a {
     margin-bottom: var(--space-48);
 }
 
-@media (min-width: 1024px) {
-    .jeu-detail__hero {
-        grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.35fr);
-        gap: var(--space-32);
-        align-items: stretch;
-    }
-}
-
 .jeu-detail__visuel {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     min-height: 280px;
     padding: var(--space-24);
-    background-color: var(--color-subtle);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
 }
 
 .jeu-detail__image {
-    display: block;
-    max-width: 100%;
     max-height: 300px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
 }
 
 .jeu-detail__sans-image {
@@ -980,23 +1011,17 @@ a {
 }
 
 .jeu-detail__titre {
-    margin: 0;
-    font-family: var(--font-heading);
     font-size: 32px;
-    font-weight: 700;
     line-height: 38px;
     letter-spacing: -0.02em;
-    color: var(--color-text);
 }
 
 .jeu-detail__meta {
-    margin: 0;
     font-size: 13px;
     color: var(--color-muted);
 }
 
 .jeu-detail__description {
-    margin: 0;
     font-size: 14px;
     line-height: 22px;
     color: var(--color-text);
@@ -1010,58 +1035,21 @@ a {
     padding-top: var(--space-4);
 }
 
+.jeu-detail__actions .jeu-carte__formulaire {
+    flex: 0 0 auto;
+}
+
 .detail-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     gap: var(--space-8);
-    min-height: var(--layout-touch-min);
     padding: var(--space-8) var(--space-16);
-    border-radius: var(--radius-control);
-    font-family: var(--font-body);
     font-size: 12px;
-    font-weight: 600;
     transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.detail-btn--secondaire {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    color: var(--color-text);
-}
-
-.detail-btn--secondaire:hover {
-    background-color: var(--color-subtle);
-}
-
-.detail-btn--primaire,
-.detail-btn--actif {
-    background-color: var(--color-brand);
-    border: 1px solid transparent;
-    color: #FFFFFF;
-}
-
-.detail-btn--primaire:hover {
-    background-color: var(--color-action);
-}
-
-.detail-btn--doux {
-    background-color: var(--color-subtle);
-    border: 1px solid var(--color-border);
-    color: var(--color-text);
-}
-
-.detail-btn--doux:hover {
-    background-color: var(--color-page);
 }
 
 .jeu-section-titre {
     margin: 0 0 var(--space-20) 0;
-    font-family: var(--font-heading);
     font-size: 20px;
-    font-weight: 700;
     line-height: 26px;
-    color: var(--color-text);
 }
 
 /* Extensions */
@@ -1075,38 +1063,22 @@ a {
     gap: var(--space-24);
 }
 
-@media (min-width: 768px) {
-    .jeu-extensions__grille {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
 .extension-carte {
     display: flex;
     gap: var(--space-16);
     padding: var(--space-16);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
 }
 
 .extension-carte__visuel {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: 88px;
     height: 110px;
     flex-shrink: 0;
     padding: var(--space-8);
-    background-color: var(--color-subtle);
     border-radius: var(--radius-control);
 }
 
 .extension-carte__image {
-    max-width: 100%;
     max-height: 100%;
-    object-fit: contain;
 }
 
 .extension-carte__contenu {
@@ -1123,11 +1095,7 @@ a {
 }
 
 .extension-carte__titre {
-    margin: 0;
-    font-family: var(--font-heading);
     font-size: 15px;
-    font-weight: 700;
-    color: var(--color-text);
 }
 
 .extension-carte__desc {
@@ -1145,15 +1113,8 @@ a {
     min-height: 36px;
     padding: var(--space-4) var(--space-12);
     border-radius: var(--radius-control);
-    background-color: var(--color-subtle);
-    border: 1px solid var(--color-border);
     font-size: 12px;
     font-weight: 600;
-    color: var(--color-text);
-}
-
-.extension-carte__btn:hover {
-    background-color: var(--color-page);
 }
 
 /* 3 cartes : Mon avis / Mes mémos / Mes parties */
@@ -1163,33 +1124,20 @@ a {
     gap: var(--space-24);
 }
 
-@media (min-width: 1024px) {
-    .jeu-espace__grille {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
 .espace-carte {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: var(--space-16);
-    padding: var(--space-20);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
+    padding: var(--space-24);
 }
 
 .espace-carte__titre {
     display: flex;
     align-items: center;
     gap: var(--space-8);
-    margin: 0;
-    font-family: var(--font-heading);
     font-size: 15px;
-    font-weight: 700;
-    color: var(--color-text);
 }
 
 .espace-carte__corps {
@@ -1206,9 +1154,9 @@ a {
 }
 
 .avis-etoiles {
-    color: #E0A82E;
-    font-size: 16px;
-    letter-spacing: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
 }
 
 .avis-valeur {
@@ -1224,6 +1172,7 @@ a {
 }
 
 .espace-encadre {
+    min-width: 0;
     padding: var(--space-12);
     border-radius: var(--radius-control);
     background-color: var(--color-subtle);
@@ -1237,17 +1186,19 @@ a {
 }
 
 .espace-encadre__texte {
-    margin: 0;
-    font-size: 12px;
-    line-height: 17px;
-    color: var(--color-muted);
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .espace-vide {
-    margin: 0;
     font-size: 13px;
     line-height: 19px;
     color: var(--color-muted);
+}
+
+.memo-apercu {
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
 }
 
 .partie-item__haut,
@@ -1270,12 +1221,7 @@ a {
 
 .partie-item__statut {
     padding: 2px var(--space-8);
-    border-radius: var(--radius-pill);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
     font-size: 11px;
-    font-weight: 600;
-    color: var(--color-muted);
 }
 
 .partie-item__resultat,
@@ -1285,56 +1231,15 @@ a {
 }
 
 .espace-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     width: 100%;
     min-height: 40px;
     padding: var(--space-8) var(--space-12);
-    border-radius: var(--radius-control);
-    font-family: var(--font-body);
     font-size: 12px;
-    font-weight: 600;
-    transition: background-color 0.15s ease;
-}
-
-.espace-btn--secondaire {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    color: var(--color-text);
-}
-
-.espace-btn--secondaire:hover {
-    background-color: var(--color-subtle);
-}
-
-.espace-btn--primaire {
-    background-color: var(--color-brand);
-    border: 1px solid transparent;
-    color: #FFFFFF;
-}
-
-.espace-btn--primaire:hover {
-    background-color: var(--color-action);
 }
 
 /* =========================================================
    MA COLLECTION & PROFIL
    ========================================================= */
-
-.profil-collection,
-.ma-collection {
-    max-width: var(--layout-container-max);
-    margin-inline: auto;
-    padding-inline: var(--space-16);
-}
-
-@media (min-width: 1024px) {
-    .profil-collection,
-    .ma-collection {
-        padding-inline: var(--space-24);
-    }
-}
 
 .profil-collection {
     padding-top: var(--space-24);
@@ -1345,26 +1250,15 @@ a {
 }
 
 .profil-collection__titre {
-    margin: 0;
-    font-family: var(--font-heading);
     font-size: 28px;
-    font-weight: 700;
     line-height: 34px;
     letter-spacing: -0.02em;
-    color: var(--color-text);
 }
 
 .profil-banniere {
-    display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: var(--space-24);
     padding: var(--space-24);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
 }
 
 .profil-identite {
@@ -1374,9 +1268,6 @@ a {
 }
 
 .profil-avatar {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     width: 56px;
     height: 56px;
     flex-shrink: 0;
@@ -1390,12 +1281,8 @@ a {
 }
 
 .profil-pseudo {
-    margin: 0;
-    font-family: var(--font-heading);
     font-size: 20px;
-    font-weight: 700;
     line-height: 26px;
-    color: var(--color-text);
 }
 
 .profil-stats {
@@ -1432,11 +1319,8 @@ a {
 }
 
 .stat-bulle__valeur {
-    font-family: var(--font-heading);
     font-size: 22px;
-    font-weight: 700;
     line-height: 26px;
-    color: var(--color-text);
 }
 
 .stat-bulle__label {
@@ -1453,39 +1337,21 @@ a {
 }
 
 .ma-collection__en-tete {
-    display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: var(--space-12);
     margin-bottom: var(--space-24);
 }
 
 .ma-collection__titre {
-    margin: 0;
-    font-family: var(--font-heading);
     font-size: 22px;
-    font-weight: 700;
     line-height: 28px;
-    color: var(--color-text);
-}
-
-.collection-resume-bulles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-8);
 }
 
 .collection-bulle {
     display: inline-flex;
     align-items: center;
     padding: var(--space-8) var(--space-12);
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--color-border);
-    background-color: var(--color-surface);
     font-size: 12px;
-    font-weight: 600;
-    color: var(--color-muted);
 }
 
 .collection-bulle--actif {
@@ -1494,44 +1360,349 @@ a {
     color: var(--color-action);
 }
 
-.jeu-carte__meta-perso {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-8);
-    margin-bottom: auto;
-}
-
-.meta-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: var(--space-4) var(--space-8);
-    border-radius: var(--radius-pill);
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 14px;
-}
-
-.meta-badge--neutre {
-    background-color: var(--color-subtle);
-    border: 1px solid var(--color-border);
-    color: var(--color-muted);
-}
-
 .meta-badge--note {
     background-color: #FDF4E3;
     border: 1px solid #F3DFB5;
     color: #8A5A11;
 }
 
-.collection-vide {
-    padding: var(--space-48) var(--space-24);
-    text-align: center;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    color: var(--color-muted);
-}
-
 .collection-vide .jeu-btn {
     margin-top: var(--space-16);
+}
+
+/* Icônes */
+.ui-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+.ui-icon--sm {
+    width: 14px;
+    height: 14px;
+}
+
+.ui-icon--lg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Icônes noires passées en blanc dans les boutons verts */
+.jeu-btn--collection .ui-icon,
+.detail-btn--primaire .ui-icon,
+.detail-btn--actif .ui-icon,
+.espace-btn--primaire .ui-icon {
+    filter: brightness(0) invert(1);
+}
+
+/* =========================================================
+   FORMULAIRE JEU (ADMIN)
+   ========================================================= */
+
+.jeu-form-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: var(--space-24) var(--space-16);
+}
+
+.jeu-form-carte {
+    padding: var(--space-24);
+}
+
+.jeu-form-entete {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    padding-bottom: var(--space-16);
+    margin-bottom: var(--space-24);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.jeu-form-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: #f6efe2;
+}
+
+.jeu-form-titre {
+    font-size: 1.4rem;
+}
+
+.jeu-form-sous-titre {
+    margin: 2px 0 0;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+}
+
+.jeu-form-section {
+    margin: var(--space-24) 0 var(--space-12);
+    font-size: 1rem;
+}
+
+.jeu-form-grille {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-16);
+}
+
+.jeu-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+    margin-top: var(--space-24);
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--color-border);
+}
+
+.jeu-form-aide {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+.jeu-form-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+}
+
+.jeu-admin-actions {
+    display: flex;
+    gap: var(--space-12);
+    margin-top: var(--space-16);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.site-footer {
+    margin-top: var(--space-32);
+    background-color: #f3f0e8;
+    border-top: 1px solid var(--color-border);
+}
+
+.site-footer__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-16) var(--space-24);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+    flex-wrap: wrap;
+}
+
+.site-footer__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    font-weight: 700;
+}
+
+.site-footer__logo {
+    width: 28px;
+    height: 28px;
+}
+
+.site-footer__copy {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+.site-footer__links {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    font-size: 0.9rem;
+}
+
+/* =========================================================
+   RESPONSIVE (mobile first)
+   ========================================================= */
+
+@media (min-width: 640px) {
+    .catalogue-grille {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 768px) {
+    .jeu-extensions__grille {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .bienvenue,
+    .catalogue,
+    .auth-page,
+    .jeu-detail,
+    .profil-collection,
+    .ma-collection {
+        padding-inline: var(--space-24);
+    }
+
+    .bienvenue-banniere {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        align-items: stretch;
+        height: 340px;
+    }
+
+    .introduction {
+        padding: var(--space-32) var(--space-48);
+    }
+
+    .titre-intro {
+        font-size: 37px;
+        line-height: 46px;
+    }
+
+    .illustration {
+        height: 100%;
+    }
+
+    .catalogue-grille {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .auth-layout {
+        grid-template-columns: minmax(0, 1.25fr) minmax(380px, 0.75fr);
+        gap: var(--space-32);
+    }
+
+    .auth-visuel__media {
+        height: 360px;
+    }
+
+    .jeu-detail__hero {
+        grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.35fr);
+        gap: var(--space-32);
+        align-items: stretch;
+    }
+
+    .jeu-espace__grille {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Tablette : l'en-tête peut passer sur deux lignes au lieu de déborder */
+@media (max-width: 1023px) {
+    .barre-navigation {
+        flex-wrap: wrap;
+        gap: var(--space-8) var(--space-16);
+    }
+
+    .liens-navigation {
+        gap: var(--space-16);
+    }
+
+    .compte {
+        margin-left: auto;
+    }
+}
+
+/* Mobile : ligne 1 = logo + compte, ligne 2 = menu défilant horizontalement */
+@media (max-width: 767px) {
+    .barre-navigation {
+        padding-inline: var(--space-16);
+        padding-block: var(--space-8);
+        gap: var(--space-4) var(--space-12);
+    }
+
+    .liens-navigation {
+        display: contents;
+    }
+
+    .marque-ludotheque {
+        order: 1;
+    }
+
+    .compte {
+        order: 2;
+    }
+
+    .nav-principale {
+        order: 3;
+        flex: 1 0 100%;
+        gap: var(--space-8);
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-principale::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-item {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 720px) {
+    .jeu-form-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .jeu-form-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 640px) {
+    .jeu-detail__titre {
+        font-size: 26px;
+        line-height: 32px;
+    }
+
+    .auth-visuel__media {
+        height: 180px;
+    }
+
+    .profil-banniere {
+        padding: var(--space-16);
+    }
+
+    .profil-stats {
+        width: 100%;
+    }
+
+    .stat-bulle {
+        flex: 1 1 0;
+        min-width: 96px;
+    }
+
+    .jeu-form-actions,
+    .jeu-admin-actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .compte {
+        gap: var(--space-8);
+    }
+
+    .compte-connexion,
+    .compte-profil,
+    .compte-inscription,
+    .compte-deconnexion {
+        padding: var(--space-8) var(--space-12);
+        font-size: 12px;
+    }
+
+    .recherche-bouton {
+        padding-inline: var(--space-16);
+    }
+
+    .auth-carte,
+    .jeu-form-carte {
+        padding: var(--space-16);
+    }
 }

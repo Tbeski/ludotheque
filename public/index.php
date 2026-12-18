@@ -11,9 +11,13 @@ use App\utils\ViewRenderer;
 use App\models\UtilisateurModel;
 use App\models\JeuModel;
 use App\models\CollectionModel;
+use App\models\AvisModel;
+use App\models\MemoModel;
 use App\controllers\AuthController;
 use App\controllers\JeuController;
 use App\controllers\CollectionController;
+use App\controllers\AvisController;
+use App\controllers\MemoController;
 use Exception;
 
 try {
@@ -21,10 +25,15 @@ try {
     $renderer = new ViewRenderer();
     $userModel = new UtilisateurModel($pdo);
     $jeuModel = new JeuModel($pdo);
+    $avisModel = new AvisModel($pdo);
+    $memoModel = new MemoModel($pdo);
     $collectionModel = new CollectionModel($pdo);
     $authController = new AuthController($userModel, $renderer);
-    $jeuController = new JeuController($jeuModel, $collectionModel, $renderer);
+    $jeuController = new JeuController($jeuModel, $collectionModel, $avisModel, $memoModel, $renderer);
     $collectionController = new CollectionController($collectionModel, $jeuModel, $renderer);
+    $avisController = new AvisController($avisModel, $jeuModel, $collectionModel, $renderer);
+    $memoController = new MemoController($memoModel, $jeuModel, $collectionModel, $renderer);
+
 
     $page = $_GET['page'] ?? 'home';
     $method = $_SERVER["REQUEST_METHOD"] ?? "GET";
@@ -37,6 +46,13 @@ try {
         'jeu_detail' => $jeuController->detail(),
         'collection_add' => $collectionController->add(),
         'collection' => $collectionController->myCollection(),
+        'avis_save' => $method === "POST" ? $avisController->save() : $avisController->form(),
+        'memo_create' => $method === "POST" ? $memoController->create() : $memoController->form(),
+        'memo_detail' => $memoController->detail(),
+        'jeu_create' => $method === "POST" ? $jeuController->create() : $jeuController->createForm(),
+        'jeu_edit' => $method === "POST" ? $jeuController->update() : $jeuController->editForm(),
+        'jeu_delete' => $method === "POST" ? $jeuController->delete() : header("Location: index.php?page=home"),
+        'collection_remove' => $method === 'POST' ? $collectionController->remove() : header('Location: index.php?page=collection'),
         default => '<h1>404 - Page introuvable</h1>',
     };
 } catch (Exception $e) {

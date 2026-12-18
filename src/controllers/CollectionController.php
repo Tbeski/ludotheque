@@ -23,10 +23,7 @@ class CollectionController
 
     public function add(): void
     {
-        if (!AuthController::isLoggedIn()) {
-            header('Location: index.php?page=login');
-            exit;
-        }
+        AuthController::requireAuth();
 
         $rawId = $_POST["jeu_id"] ?? $_GET['id'] ?? ""; 
         $jeuId = ctype_digit((string) $rawId) ? (int) $rawId : 0;
@@ -53,10 +50,7 @@ class CollectionController
 
     public function myCollection(): string
     {
-        if (!AuthController::isLoggedIn()) {
-            header('Location: index.php?page=login');
-            exit;
-        }
+        AuthController::requireAuth();
 
         $userId = (int) ($_SESSION['user']['id'] ?? 0);
         $pseudo = (string) ($_SESSION['user']['pseudo'] ?? 'Joueur');
@@ -74,5 +68,27 @@ class CollectionController
             'nbParties'    => $stats['nb_parties'],
             'nbMemos'      => $stats['nb_memos'],
         ]);
+    }
+
+    public function remove(): never
+    {
+        AuthController::requireAuth();
+
+        $userId = (int) ($_SESSION['user']['id'] ?? 0);
+        $jeuId = isset($_POST['jeu_id']) && ctype_digit((string) $_POST['jeu_id']) ? (int) $_POST['jeu_id'] : 0;
+        $from = (string) ($_POST['from'] ?? 'detail');
+
+        if ($userId > 0 && $jeuId > 0) {
+            $this->collectionModel->removeGame($userId, $jeuId);
+        }
+
+        if ($from === 'collection') {
+            header('Location: index.php?page=collection');
+        } else if ($from === 'home'){
+            header('Location: index.php?page=home');
+        } else {
+            header('Location: index.php?page=jeu_detail&id=' . $jeuId);
+        }
+        exit;
     }
 }

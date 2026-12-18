@@ -123,4 +123,22 @@ class CollectionModel
             throw new Exception('Erreur dans CollectionModel : ' . $e->getMessage(), 0, $e);
         }
     }
+
+    public function removeGame(int $userId, int $jeuId): int
+    {
+        try{
+            $sql = "DELETE FROM possede_jeu
+                    WHERE id_utilisateur = :user_id
+                        AND id_jeu = :jeu_id";
+
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->bindValue(":user_id", $userId, PDO::PARAM_INT);
+            $stmt->bindValue(":jeu_id", $jeuId, PDO::PARAM_INT);
+            $stmt->execute();
+
+            return $stmt->rowCount();
+        } catch (PDOException $e) {
+            throw new Exception('Erreur dans CollectionModel : ' . $e->getMessage(), 0, $e);
+        }
+    }
 }

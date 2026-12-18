@@ -9,7 +9,7 @@ $nbExtensions = (int) ($nbExtensions ?? 0);
 $nbParties = (int) ($nbParties ?? 0);
 ?>
 
-<section class="profil-collection" aria-labelledby="titre-profil-collection">
+<section class="profil-collection">
     <div class="profil-collection__en-tete">
         <h1 id="titre-profil-collection" class="profil-collection__titre">
             Profil &amp; ma collection
@@ -18,7 +18,7 @@ $nbParties = (int) ($nbParties ?? 0);
 
     <div class="profil-banniere">
         <div class="profil-identite">
-            <div class="profil-avatar" aria-hidden="true">
+            <div class="profil-avatar">
                 <?= htmlspecialchars(mb_strtoupper(mb_substr($pseudo, 0, 1)), ENT_QUOTES, 'UTF-8') ?>
             </div>
             <p class="profil-pseudo">
@@ -26,7 +26,7 @@ $nbParties = (int) ($nbParties ?? 0);
             </p>
         </div>
 
-        <div class="profil-stats" aria-label="Statistiques du joueur">
+        <div class="profil-stats">
             <div class="stat-bulle stat-bulle--jeux">
                 <span class="stat-bulle__valeur"><?= $nbJeux ?></span>
                 <span class="stat-bulle__label">Jeux possédés</span>
@@ -45,11 +45,11 @@ $nbParties = (int) ($nbParties ?? 0);
     </div>
 </section>
 
-<section class="ma-collection" aria-labelledby="titre-ma-collection">
+<section class="ma-collection">
     <div class="ma-collection__en-tete">
         <h2 id="titre-ma-collection" class="ma-collection__titre">Ma collection</h2>
 
-        <div class="collection-resume-bulles" aria-label="Résumé des contenus">
+        <div class="collection-resume-bulles">
             <span class="collection-bulle collection-bulle--actif">
                 Tous les jeux · <?= $nbJeux ?>
             </span>
@@ -81,8 +81,7 @@ $nbParties = (int) ($nbParties ?? 0);
                 ?>
                 <article class="jeu-carte">
                     <a href="<?= htmlspecialchars($detailUrl, ENT_QUOTES, 'UTF-8') ?>"
-                       class="jeu-carte__visuel"
-                       aria-label="Voir la fiche détail de <?= htmlspecialchars($titre, ENT_QUOTES, 'UTF-8') ?>">
+                       class="jeu-carte__visuel">
                         <?php if ($imageUrl !== ''): ?>
                             <img
                                 src="<?= htmlspecialchars($imageUrl, ENT_QUOTES, 'UTF-8') ?>"

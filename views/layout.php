@@ -98,5 +98,21 @@ $pseudoAffiche = $role == "admin" ? ($pseudo." (".$role.")") : $pseudo;
     <main class="page-main">
         <?= $content ?>
     </main>
+    <footer class="site-footer">
+    <div class="site-footer__inner">
+        <a href="index.php?page=home" class="site-footer__brand">
+            <img src="assets/icons/logo.svg" alt="Ludothèque" class="site-footer__logo">
+            <span>Ludothèque</span>
+        </a>
+
+        <p class="site-footer__copy">© <?= date('Y') ?> Ludothèque · Tbesh</p>
+
+        <nav class="site-footer__links" aria-label="Liens de pied de page">
+            <a href="index.php?page=home">Catalogue</a>
+            <span>·</span>
+            <a href="index.php?page=collection">Ma collection</a>
+        </nav>
+    </div>
+</footer>
 </body>
 </html>

@@ -109,10 +109,36 @@ class JeuModel
         }
     }
 
-    public function update(array $data): int
+    public function update(int $id, array $data): int
     {
         try {
-            // TODO
+            $sql = "UPDATE jeu SET
+                        titre = :titre,
+                        annee_sortie = :annee_sortie,
+                        duree_minutes = :duree_minutes,
+                        joueurs_min = :joueurs_min,
+                        joueurs_max = :joueurs_max,
+                        age_min = :age_min,
+                        description = :description,
+                        image_url = :image_url,
+                        regles_url = :regles_url
+                    WHERE id_jeu = :id";
+
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute([
+                ":id" => $id,
+                ":titre" => $data["titre"],
+                ":annee_sortie" => $data["annee_sortie"] ?? null,
+                ":duree_minutes" => $data["duree_minutes"] ?? null,
+                ":joueurs_min" => $data["joueurs_min"] ?? null,
+                ":joueurs_max" => $data["joueurs_max"],
+                ":age_min" => $data["age_min"] ?? null,
+                ":description" => $data["description"] ?? null,
+                ":image_url" => $data["image_url"] ?? null,
+                ":regles_url" => $data["regles_url"] ?? null,
+            ]);
+
+            return $stmt->rowCount();
         } catch (PDOException $e) {
             throw new Exception('Erreur dans le modèle : ' . $e->getMessage());
         }
@@ -121,7 +147,10 @@ class JeuModel
     public function delete(int $id): int
     {
         try {
-            // TODO
+            $sql = "DELETE FROM jeu WHERE id_jeu = :id";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+            $stmt->execute();
         } catch (PDOException $e) {
             throw new Exception('Erreur dans le modèle : ' . $e->getMessage());
         }

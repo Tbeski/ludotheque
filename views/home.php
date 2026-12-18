@@ -10,7 +10,7 @@ $q = $q ?? '';
 $collectionIds = $collectionIds ?? [];
 ?>
 
-<section class="bienvenue" aria-labelledby="titre-bienvenue">
+<section class="bienvenue">
     <div class="bienvenue-banniere">
         <div class="introduction">
             <h2 id="titre-bienvenue" class="titre-intro">
@@ -21,7 +21,7 @@ $collectionIds = $collectionIds ?? [];
                 <input type="hidden" name="page" value="home">
 
                 <div class="recherche">
-                    <span class="recherche-icone" aria-hidden="true">
+                    <span class="recherche-icone">
                         <img src="assets/icons/search.svg" alt="" width="18" height="18">
                     </span>
 
@@ -51,7 +51,7 @@ $collectionIds = $collectionIds ?? [];
     </div>
 </section>
 
-<section class="catalogue" aria-labelledby="titre-catalogue">
+<section class="catalogue">
     <div class="catalogue-en-tete">
         <div>
             <h2 id="titre-catalogue" class="catalogue-titre">Tout le catalogue</h2>
@@ -89,8 +89,7 @@ $collectionIds = $collectionIds ?? [];
                 ?>
                 <article class="jeu-carte">
                     <a href="<?= htmlspecialchars($detailUrl, ENT_QUOTES, 'UTF-8') ?>"
-                       class="jeu-carte__visuel"
-                       aria-label="Voir la fiche détail de <?= htmlspecialchars($titre, ENT_QUOTES, 'UTF-8') ?>">
+                       class="jeu-carte__visuel">
                         <?php if ($imageUrl !== ''): ?>
                             <img
                                 src="<?= htmlspecialchars($imageUrl, ENT_QUOTES, 'UTF-8') ?>"
@@ -108,7 +107,7 @@ $collectionIds = $collectionIds ?? [];
                             <?= htmlspecialchars($titre, ENT_QUOTES, 'UTF-8') ?>
                         </h3>
 
-                        <div class="jeu-carte__caracteristiques" aria-label="Caractéristiques du jeu">
+                        <div class="jeu-carte__caracteristiques">
                             <span class="jeu-bulle"><?= htmlspecialchars($texteJoueurs, ENT_QUOTES, 'UTF-8') ?></span>
                             <span class="jeu-bulle"><?= $dureeMinutes ?> min</span>
                             <span class="jeu-bulle"><?= $ageMin ?>+ ans</span>
@@ -117,27 +116,31 @@ $collectionIds = $collectionIds ?? [];
                         <div class="jeu-carte__actions">
                             <?php if ($inCollection): ?>
                                 <span class="jeu-btn jeu-btn--actif">
-                                    ✓ Dans ma collection
+                                    <img src="assets/icons/check.svg" alt="" class="ui-icon ui-icon--sm">
+                                    <span>Dans ma collection</span>
                                 </span>
+                                
                             <?php elseif ($isLoggedIn): ?>
                                 <form method="post" action="index.php?page=collection_add" class="jeu-carte__formulaire">
                                     <input type="hidden" name="jeu_id" value="<?= $jeuId ?>">
                                     <input type="hidden" name="from" value="home">
                                     <button type="submit" class="jeu-btn jeu-btn--collection">
-                                        + Ajouter à ma collection
+                                        <img src="assets/icons/plus.svg" alt="" class="ui-icon ui-icon--sm">
+                                        <span>Ajouter à ma collection</span>
                                     </button>
                                 </form>
                             <?php else: ?>
                                 <a href="<?= htmlspecialchars($loginUrl, ENT_QUOTES, 'UTF-8') ?>"
                                    class="jeu-btn jeu-btn--collection">
-                                    + Ajouter à ma collection
+                                    <img src="assets/icons/plus.svg" alt="" class="ui-icon ui-icon--sm">
+                                    <span>Ajouter à ma collection</span>
                                 </a>
                             <?php endif; ?>
 
-                            <a href="<?= htmlspecialchars($detailUrl, ENT_QUOTES, 'UTF-8') ?>"
+                            <!-- <a href="<?= htmlspecialchars($detailUrl, ENT_QUOTES, 'UTF-8') ?>"
                                class="jeu-btn jeu-btn--detail">
                                 Détails
-                            </a>
+                            </a> -->
                         </div>
                     </div>
                 </article>
