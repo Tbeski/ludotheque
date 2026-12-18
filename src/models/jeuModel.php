@@ -144,7 +144,7 @@ class JeuModel
         }
     }
 
-    public function delete(int $id): int
+    public function delete(int $id): void
     {
         try {
             $sql = "DELETE FROM jeu WHERE id_jeu = :id";
